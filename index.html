@@ -441,10 +441,10 @@ section.active{display:block}
   </div>
   <div class="footer-col">
     <h4 data-i18n="footer_courses">Cursos</h4>
-    <a href="#" onclick="showSection('courses');return false" data-i18n="course_ai">Introduccion a la IA</a>
-    <a href="#" onclick="showSection('courses');return false" data-i18n="course_cv">Crear tu CV</a>
-    <a href="#" onclick="showSection('courses');return false" data-i18n="course_office">Pack Office</a>
-    <a href="#" onclick="showSection('courses');return false" data-i18n="course_rights">Derechos y Recursos</a>
+    <a href="index.html?curso=ai-intro" data-i18n="course_ai">Introduccion a la IA</a>
+    <a href="index.html?curso=cv-builder" data-i18n="course_cv">Crear tu CV</a>
+    <a href="index.html?curso=office-pack" data-i18n="course_office">Pack Office</a>
+    <a href="index.html?curso=rights" data-i18n="course_rights">Derechos y Recursos</a>
   </div>
   <div class="footer-col">
     <h4 data-i18n="footer_resources">Recursos</h4>
@@ -1079,6 +1079,9 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('DOMContentLoaded',()=>{
   switchLang(currentLang);
   renderCourses();
+  const courseId=new URLSearchParams(location.search).get('curso');
+  const courseIndex=COURSES.findIndex(course=>course.id===courseId);
+  if(courseIndex>=0)openCourse(courseIndex);
 });
 </script>
 </body>
