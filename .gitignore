@@ -12,3 +12,15 @@ htmlcov/
 playwright-report/
 
 node_modules/
+.vercel
+.env*
+.next/
+dist/
+out/
+target/
+*.class
+.env
+.env.*
+!.env.example
+.vercel/
+.claude/
