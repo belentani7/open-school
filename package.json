@@ -14,6 +14,6 @@
     "verify": "python3 scripts/verify_catalog.py && python3 tools/repair_pages.py --check && python3 tools/repair_index.py --check && python3 tools/gen_search_index.py --check && python3 tools/audit_site.py"
   },
   "devDependencies": {
-    "jsdom": "^26.0.0"
+    "jsdom": "^31.0.1"
   }
 }
