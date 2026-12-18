@@ -1,32 +1,60 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atlas 2027 · Belentani</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}body{margin:0;background:#060b13;color:#edf6ff;font:16px/1.55 system-ui}a{color:inherit;text-decoration:none}nav,section,footer{width:min(90%,1170px);margin:auto}nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}nav{padding:24px 0}nav b{letter-spacing:.15em}nav b:before{content:'✳';margin-right:10px;color:#81fdd7;font-size:23px}nav a:hover,a:hover{color:#81fdd7}header{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #fff2}canvas,header:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}header:after{content:'';z-index:-1;background:linear-gradient(90deg,#050912 4%,#050912bc 34%,transparent 86%)}header section{padding:clamp(72px,10vw,145px) 0}small,label{font:13px monospace;letter-spacing:.09em;color:#81fdd7}h1,h2,h3{letter-spacing:-.055em;font-weight:500;line-height:1.04;margin:22px 0}h1{font-size:clamp(65px,10vw,144px)}h2{font-size:clamp(36px,5vw,68px)}p{max-width:56ch;color:#bac7d6}header p{max-width:410px;font-size:19px;margin-bottom:32px}button,.cta,input,select,textarea{font:inherit;border:1px solid #ffffff36;border-radius:10px;background:#101b2b;padding:12px 18px;color:inherit;max-width:100%}button,.cta{cursor:pointer}button:hover,.cta:hover{border-color:#81fdd7}.primary{background:#84fbd5;color:#051318;font-weight:650}.primary:hover{color:#10372e}main section,footer{padding:60px 0;border-bottom:1px solid #fff2}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px;margin:32px 0}.scene{border:1px solid #fff2;border-radius:15px;overflow:hidden;background:#101925}.scene img{width:100%;aspect-ratio:1.55;object-fit:cover;display:block}.scene b{display:block;padding:18px;font-size:20px}input{flex:1;min-width:180px}.list button{display:flex;justify-content:space-between;gap:15px;width:100%;text-align:left;border:none;border-bottom:1px solid #fff2;background:none;border-radius:0;padding:17px 0}.list button:hover{color:#81fdd7}.list span{color:#81fdd7}textarea{width:100%;font:16px/1.6 monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101b2b;padding:17px;border-radius:12px}dialog{background:#0b1521;color:inherit;width:min(94%,880px);border:1px solid #fff3;border-radius:20px;padding:0 5% 40px}dialog::backdrop{background:#000b}dialog .bar{position:sticky;top:0;background:#0b1521;padding:12px 0}article{overflow-wrap:anywhere;font-size:18px}article h3{font-size:27px}article p{max-width:100%}progress{accent-color:#81fdd7;width:100%}footer a,article a,#datos a{text-decoration:underline}button:disabled{opacity:.38} @media(max-width:650px){nav{font-size:14px}nav .bar{gap:11px}header:after{background:#05091288}header section{padding:64px 0}select{width:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-<header><canvas aria-hidden=true></canvas><nav><b>BELENTANI</b><div class=bar><a href="#visual">Sesiones</a><a href="#campus">Campus</a><a href="#lab">Código</a><a href="#datos">Datos</a></div></nav>
-<section><small>EDICIÓN 2027 &nbsp; / &nbsp; AULA ABIERTA</small><h1>Atlas</h1><p>Explora universos en WebGL, aprende a programar y revisa tu primer script de Python.</p><a class="cta primary" href="#campus">Explorar el campus ↓</a></section></header>
-<main><section id=visual><small>01 / WEBGL</small><h2>Sesiones visuales</h2><p>Mueve el cursor para alterar la perspectiva. Abre cada escena en su propia ventana.</p><div class=grid>
-<a class=scene target=_blank rel=noopener href="marea.html"><img alt="Ondas de luz turquesa" src=marea.jpg><b>Marea ↗</b></a>
-<a class=scene target=_blank rel=noopener href="orbita.html"><img alt="Anillo de partículas" src=orbita.jpg><b>Órbita ↗</b></a>
-<a class=scene target=_blank rel=noopener href="omega.html"><img alt="Universo de Omega" src=omega.jpg><b>Omega ↗</b></a></div></section>
-<section id=campus><small>02 / MANOS ABIERTAS + OPEN SCHOOL</small><h2>Campus abierto</h2><p id=done></p><div class=bar><input type=search id=q placeholder="Buscar por tema, por ejemplo Java" aria-label="Buscar materiales"><select id=lang aria-label=Idioma><option>ES</option><option>EN</option><option>PT</option><option>CA</option><option value="">Todos los idiomas</option></select><select id=area aria-label=Área><option value="">Todas las áreas</option></select></div>
-<p id=count aria-live=polite>Cargando catálogo…</p><div id=results class=list></div><div class=bar><button id=prev>← Anterior</button><button id=next>Siguiente →</button></div></section>
-<section id=lab><small>03 / PYTHON</small><h2>Revisión de código</h2><p>Busca patrones que conviene revisar. El análisis local no ejecuta el código ni lo envía a ningún servidor.</p>
-<textarea id=code rows=7 aria-label="Código Python" maxlength=24000 spellcheck=false>def promedio(datos=[]):
-    try:
-        return sum(datos) / len(datos)
-    except:
-        return 0</textarea><button class=primary id=check>Revisar Python →</button><pre id=report aria-live=polite>Prueba el ejemplo o pega tu script.</pre><details><summary>Integrar la API Python</summary><p>Descarga <a href="api.py" download>api.py</a> y <a href="catalog.json" download>catalog.json</a> en la misma carpeta. Con Python 3.11 o superior, inicia el servicio local. La API añade análisis sintáctico con AST y consulta del catálogo.</p><pre>python3 api.py
-# En otra terminal
-curl http://127.0.0.1:8787/api/review \
-  -H 'Content-Type: application/json' \
-  -d '{"code":"def media(datos=[]): pass"}'
-curl 'http://127.0.0.1:8787/api/materiales?q=java'</pre></details></section>
-<section id=datos><small>04 / DATOS</small><h2>Mapa de ramas</h2><p id=summary></p><div class=grid id=charts></div><p>Recuento por archivos de la raíz. Una rama puede aparecer en varias categorías. Las coincidencias no garantizan que el proyecto compile.</p><a href=biblioteca.parquet download>Descargar catálogo Parquet ↓</a> · <a href=catalog.json download>JSON ↓</a><pre>import duckdb
-print(duckdb.sql("""
- SELECT lang, count(*) AS materiales
- FROM 'biblioteca.parquet'
- GROUP BY lang ORDER BY materiales DESC
-""").fetchall())</pre></section></main>
-<footer>Fuentes y licencias · <a href=ManosAbiertas-LICENSE.txt>ManosAbiertas</a> · <a href=open-school-LICENSE.txt>Open School</a> · <a href=omega-LICENSE.txt>Omega</a> · <a href=three-LICENSE.txt>Three.js</a></footer>
-<dialog id=reader><div class=bar><button id=closeBtn>← Volver</button><button id=mark>Completar</button></div><article id=lesson></article><button id=advance>Siguiente material →</button></dialog>
-<script src=curtain.js></script><script type=module src=app.js></script></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas · Campus abierto de Belentani</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23644df5%22/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Estudia programación, idiomas e inteligencia artificial con rutas abiertas, ejercicios corregidos y tutores que citan el material del campus."
+    />
+    <link
+      rel="preload"
+      href="manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="campus.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="#inicio"
+          ><span class="logo"></span>Atlas<span class="brandname"
+            >BELENTANI</span
+          ></a
+        >
+        <div class="links">
+          <a href="#inicio">Inicio</a><a href="#campus">Biblioteca</a
+          ><a href="#tutor">Tutores</a><a href="#lab">Laboratorio</a>
+        </div>
+        <a class="my" href="#sesiones"
+          ><svg class="icon"><use href="icons.svg#book-marked" /></svg>Mi
+          espacio</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <p role="status">Abriendo el campus…</p>
+    </main>
+    <footer class="wrap">
+      <div class="row">
+        <a class="brand" href="#inicio"><span class="logo"></span>Atlas</a
+        ><a href="#fuentes">Fuentes y licencias</a
+        ><a href="#datos">Datos abiertos</a
+        ><a href="#visual">Sesiones WebGL ↗</a>
+      </div>
+      <p>
+        Belentani · Educación abierta. Sin registro. Tus notas y tu progreso se
+        guardan en este navegador.
+      </p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

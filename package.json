@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/check-site.mjs",
+    "test": "node scripts/check-site.mjs && node --check atlas/app.js && node --check atlas/art.js && node scripts/check-atlas.mjs",
     "build": "npm test && node scripts/build.mjs"
   }
 }
