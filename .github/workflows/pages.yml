@@ -19,6 +19,8 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: SHIELD public campus audit
+        run: node scripts/shield-audit.mjs --self-test index.html cursos.html catalog.json search-index.json assets '?lecciones' '?modulos' '?rutas' '?universal-rutas'
       - name: Catálogo (script histórico)
         run: python scripts/verify_catalog.py
 
