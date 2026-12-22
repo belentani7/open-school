@@ -326,7 +326,11 @@ def check_recovered_editions() -> None:
             parser = EditionLinks()
             parser.feed(html)
             parser.close()
-            if not re.search(r'<!doctype\s+html>', html, re.I) or parser.titles != 1:
+            # Atlas carga labs.html como fragmento dentro de su propia interfaz.
+            if rel.as_posix() == 'atlas/labs.html':
+                if parser.titles or not all(re.search(r'<section\s+id=' + name + r'\b', html) for name in ('visual', 'lab', 'datos')):
+                    err(f'{rel}: fragmento del laboratorio inválido')
+            elif not re.search(r'<!doctype\s+html>', html, re.I) or parser.titles != 1:
                 err(f'{rel}: doctype o título inválido')
             for ref in parser.refs:
                 url = urlparse(ref)
