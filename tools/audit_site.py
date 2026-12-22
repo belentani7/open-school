@@ -326,7 +326,7 @@ def check_recovered_editions() -> None:
             parser = EditionLinks()
             parser.feed(html)
             parser.close()
-            if not re.search(r'<!doctype\\s+html>', html, re.I) or parser.titles != 1:
+            if not re.search(r'<!doctype\s+html>', html, re.I) or parser.titles != 1:
                 err(f'{rel}: doctype o título inválido')
             for ref in parser.refs:
                 url = urlparse(ref)
