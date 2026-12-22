@@ -32,6 +32,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,6 +53,7 @@ def warn(msg: str) -> None:
 def html_files() -> list[Path]:
     return sorted(
         p for p in ROOT.rglob('*.html') if '.git' not in p.parts
+        and p.relative_to(ROOT).parts[0] not in {'atlas', 'instituto'}
     )
 
 
@@ -299,6 +301,47 @@ def check_accessibility() -> None:
 
 # --------------------------------------------------------------------------- #
 
+class EditionLinks(HTMLParser):
+    """Referencias estáticas; no interpreta cadenas JavaScript como HTML."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.refs = []
+        self.titles = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'title':
+            self.titles += 1
+        self.refs.extend(v for k, v in attrs if k in ('href', 'src') and v)
+
+
+def check_recovered_editions() -> None:
+    for folder in ('atlas', 'instituto'):
+        entry = ROOT / folder / 'index.html'
+        if not entry.is_file():
+            err(f'{folder}: falta la portada recuperada')
+            continue
+        for path in sorted(entry.parent.rglob('*.html')):
+            rel = path.relative_to(ROOT)
+            html = path.read_text(encoding='utf-8')
+            parser = EditionLinks()
+            parser.feed(html)
+            parser.close()
+            if not re.search(r'<!doctype\\s+html>', html, re.I) or parser.titles != 1:
+                err(f'{rel}: doctype o título inválido')
+            for ref in parser.refs:
+                url = urlparse(ref)
+                if url.scheme or url.netloc or not url.path:
+                    continue
+                target = (path.parent / unquote(url.path)).resolve()
+                if not target.is_relative_to(ROOT):
+                    err(f'{rel}: referencia fuera del sitio → {ref}')
+                    continue
+                if target.is_dir():
+                    target /= 'index.html'
+                if not target.is_file():
+                    err(f'{rel}: referencia inexistente → {ref}')
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         prog='audit_site.py',
@@ -315,6 +358,7 @@ def main() -> int:
         check_links(path, text)
         check_shell(path, text)
 
+    check_recovered_editions()
     check_search_index()
     check_index()
     check_accessibility()

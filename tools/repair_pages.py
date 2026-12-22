@@ -451,7 +451,8 @@ def main() -> int:
     already = 0
 
     for path in sorted(ROOT.rglob('*.html')):
-        if '.git' in path.parts:
+        # Las ediciones recuperadas conservan su propio sistema visual.
+        if '.git' in path.parts or path.relative_to(ROOT).parts[0] in {'atlas', 'instituto'}:
             continue
         raw = path.read_text(encoding='utf-8')
         fam = classify(raw, path)

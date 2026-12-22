@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p _site
           cp ./*.html catalog.json search-index.json robots.txt belentani-edu-terminal.js _site/
-          for d in assets lecciones modulos rutas universal-docs universal-lecciones universal-modulos universal-rutas .well-known; do
+          for d in assets lecciones modulos rutas universal-docs universal-lecciones universal-modulos universal-rutas .well-known atlas instituto; do
             if [ -d "$d" ]; then cp -a "$d" _site/; fi
           done
           touch _site/.nojekyll
@@ -46,6 +46,8 @@ jobs:
           test -s _site/index.html
           test -s _site/cursos.html
           test -s _site/catalog.json
+          test -s _site/atlas/index.html
+          test -s _site/instituto/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

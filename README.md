@@ -25,7 +25,7 @@ En cualquier página del campus:
 | Ruta | Qué es |
 | --- | --- |
 | `index.html` | Portada con catálogo filtrable (JS inline, sin dependencias). |
-| `cursos.html` | Biblioteca accesible de los 413 materiales (funciona sin JS). |
+| `cursos.html` | Biblioteca accesible de los 428 materiales (funciona sin JS). |
 | `catalog.json` | Índice canónico `[{id,title,type,url}]`. |
 | `search-index.json` | Índice de la paleta `[{title,description,section,href}]` (generado). |
 | `assets/css/campus.css` | Design system compartido (cabecera, artículos, paleta, tema claro). |
@@ -70,3 +70,10 @@ certificación ni a una cifra de cursos completos.
 ## Ruta Java 21
 
 [Programa profesional](universal-rutas/java-21-profesional.html): 14 módulos, 42 bloques teóricos, 14 prácticas y 28 preguntas. Ejemplos didácticos, no todos compilados en CI.
+
+## Ediciones recuperadas
+
+- [Campus Atlas](atlas/index.html): biblioteca multilingüe con 1.238 fichas en la revisión recuperada (no equivalen a cursos únicos); tutores locales, laboratorio y visualizaciones. Conserva licencias, referencias de procedencia y sus archivos originales. 
+- [Instituto Universal](instituto/index.html): edición web-first histórica del campus; tutor de demostración, no un modelo conectado. Se conserva la interfaz original; solo se adapta el enlace relativo a Atlas.
+
+La integración conserva la portada y catálogo de main. Atlas y el Instituto utilizan validadores propios para no imponerles la plantilla del campus principal. La publicación está condicionada a la verificación de las tres experiencias. Las fichas procedentes de ManosAbiertas siguen atribuidas a su fuente; no se suman los catálogos como si fueran materiales únicos. Origen Git de la recuperación: `626d04626beb7828079480b12cadc64fccce0df7`. El material privado queda fuera.

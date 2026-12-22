@@ -125,6 +125,27 @@ def main() -> int:
                 broken.append((entry['url'], status))
         check(not broken, f'las {len(catalog)} páginas del catálogo → 200')
 
+        # --- ediciones recuperadas, accesibles en el mismo origen ---
+        for route in ('/atlas/', '/instituto/', '/atlas/labs.html',
+                      '/atlas/omega.html', '/atlas/marea.html', '/atlas/orbita.html',
+                      '/atlas/app.js', '/atlas/campus.css', '/atlas/manrope.woff2'):
+            status, body, _ = get(base, route)
+            check(status == 200 and bool(body), f'{route} → 200')
+        status, body, _ = get(base, '/atlas/catalog.json')
+        check(status == 200, 'Atlas catálogo → 200')
+        atlas_items = json.loads(body)
+        ids = [item['id'] for item in atlas_items]
+        check(len(ids) >= 1238 and len(ids) == len(set(ids)), 'Atlas fichas únicas')
+        missing = []
+        for id_ in ids:
+            if not re.fullmatch(r'[a-f0-9]{14}', id_):
+                missing.append(id_)
+                continue
+            status, body, _ = get(base, f'/atlas/data/{id_}.json')
+            if status != 200 or not body:
+                missing.append(id_)
+        check(not missing, f'Atlas: {len(ids)} fichas servidas por HTTP')
+
         # --- eliminadas deben dar 404 ---
         for gone in ('/docs.html', '/ampliacion.html',
                      '/assets/index-CkYlgyHh.js', '/assets/index-lSU0YY1M.css',
