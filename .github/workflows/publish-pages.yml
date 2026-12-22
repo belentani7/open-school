@@ -23,6 +23,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 'Gate: complete campus validation'
+        run: |
+          npm ci
+          npm run verify
+          python scripts/verify_java_curriculum.py
+          python -m unittest discover -s tests -v
+          npm test
+          python tests/e2e_smoke.py
       - uses: actions/configure-pages@v5
       - name: Assemble public campus only
         run: |
