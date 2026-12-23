@@ -65,6 +65,13 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--dim
 .reveal{opacity:1;transform:none;transition:none}}
 ::selection{background:var(--accent);color:#12100e}
 :root[data-theme=light]{--bg:#f6f2ec;--bg2:#ebe5dc;--ink:#191713;--dim:#575046;--line:rgba(25,23,19,.16);--accent:#8a5a08;--accent2:#3d6b4f;--text:#191713;--text-dim:#3a352d;--muted:#575046;--accent-2:#3d6b4f;--surface:rgba(255,255,255,.72);--surface-solid:#fffdf9;--bg-soft:#ebe5dc;--line-strong:rgba(25,23,19,.3);--shadow:0 24px 70px -34px rgba(25,23,19,.35);color-scheme:light}
+.finder .btn { display:inline-flex; align-items:center; justify-content:space-between; gap:1rem; min-height:52px; padding:.8rem 1.25rem; border:0; border-radius:.75rem; background:var(--accent); color:var(--bg); font:inherit; font-weight:700; cursor:pointer }
+.finder .btn::after { content:"→" / ""; }
+.finder .destinations { display:grid; gap:.75rem; padding:0; list-style:none }
+.finder .destinations a { display:block; padding:1rem; border:1px solid var(--line); border-radius:.8rem; background:var(--bg2); color:var(--ink); text-decoration:none }
+.finder .destinations a:hover { border-color:currentColor }
+.finder :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+@media(max-width:600px){.finder .btn{width:100%}.finder h1{font-size:2.1rem}}
 </style>
 
   <link rel="canonical" href="https://github.com/belentani7/open-school/buscar.html" />
@@ -97,14 +104,14 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--dim
 <main id="contenido">
 
 <div class="container">
-  <article class="article">
-    <header><h1>Buscar</h1></header>
+  <article class="article finder">
+    <header><h1>¿Qué quieres aprender?</h1></header>
     
 <p>Busca rutas, módulos y lecciones. Puedes combinar palabras y omitir las tildes.</p>
 <button type="button" class="btn" data-search-open>Buscar en el campus</button>
 <p>También puedes pulsar <kbd>Ctrl</kbd> o <kbd>⌘</kbd> + <kbd>K</kbd>.</p>
 <h2>Acceso directo</h2>
-<ul>
+<ul class="destinations">
 <li><a href="atlas/index.html">Atlas · Biblioteca multilingüe y laboratorio</a></li>
 <li><a href="instituto/index.html">Instituto Universal · IA, ofimática y empleo</a></li>
 <li><a href="rutas/index.html">Todas las rutas de aprendizaje</a></li>
