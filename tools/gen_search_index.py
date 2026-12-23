@@ -50,7 +50,7 @@ EXCLUDE = {'404.html'}
 
 TITLE_RE = re.compile(r'<title>([^<]+)</title>', re.S)
 DESC_RE = re.compile(
-    r'<meta name="description" content="([^"]*)"', re.I
+    r'<meta\s+name="description"\s+content="([^"]*)"', re.I
 )
 
 
@@ -81,6 +81,9 @@ def build() -> list[dict[str, str]]:
             'section': section,
             'href': rel,
         })
+
+    for edition in ('atlas', 'instituto'):
+        add(f'{edition}/index.html', 'Campus abierto')
 
     for rel in SECTION_INDEXES:
         add(rel, SECTION_LABELS[rel.split('/')[0]])

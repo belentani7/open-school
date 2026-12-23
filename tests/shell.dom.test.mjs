@@ -148,3 +148,24 @@ test('el botón [data-search-open] abre la paleta', async () => {
   await new Promise((r) => setTimeout(r, 10));
   assert.ok(doc.getElementById('os-palette').hasAttribute('open'));
 });
+
+test('reintenta la descarga sin perder la consulta ni duplicar solicitudes', async () => {
+  const { window } = await boot();
+  const doc = window.document;
+  let calls = 0;
+  window.fetch = async () => ({
+    ok: ++calls > 1,
+    json: async () => [{ title: 'Atlas · Campus abierto', href: 'atlas/index.html' }],
+  });
+  doc.querySelector('[data-search-open]').click();
+  const input = doc.querySelector('#os-palette input');
+  input.value = 'campus átlAs';
+  input.dispatchEvent(new window.Event('input'));
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(calls, 1);
+  doc.querySelector('.palette-results button').click();
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(calls, 2);
+  assert.match(doc.querySelector('.palette-results a').href, /atlas\/index.html$/);
+  assert.equal(doc.activeElement, input);
+});

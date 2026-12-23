@@ -1,5 +1,17 @@
 [
 {
+"title": "Atlas · Campus abierto de Belentani",
+"description": "Estudia programación, idiomas e inteligencia artificial con rutas abiertas, ejercicios corregidos y tutores que citan el material del campus.",
+"section": "Campus abierto",
+"href": "atlas/index.html"
+},
+{
+"title": "Instituto Universal Gratuito para Jovenes",
+"description": "Instituto Universal Gratuito para Jovenes - Educacion gratuita en IA, ofimatica y empleabilidad para jovenes vulnerables",
+"section": "Campus abierto",
+"href": "instituto/index.html"
+},
+{
 "title": "Rutas · Open School",
 "description": "Rutas: 10 páginas de contenido real de Open School.",
 "section": "Rutas",

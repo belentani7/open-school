@@ -30,6 +30,7 @@
     var q = normalize(query).trim();
     if (!q) return list.slice(0, idleLimit(limit));
     var max = typeof limit === 'number' && limit > 0 ? limit : 20;
+    var terms = q.split(/\s+/);
     var out = [];
     for (var i = 0; i < list.length && out.length < max; i++) {
       var it = list[i] || {};
@@ -37,7 +38,7 @@
         (it.title || '') + ' ' + (it.description || '') + ' ' +
         (it.section || '') + ' ' + (it.href || '')
       );
-      if (hay.indexOf(q) !== -1) out.push(it);
+      if (terms.every(function (term) { return hay.includes(term); })) out.push(it);
     }
     return out;
   }
@@ -189,27 +190,41 @@
       dlg.appendChild(hint);
       document.body.appendChild(dlg);
 
-      var items = null;      // null = sin cargar; [] = error/vacío
+      var items = null;
+      var pending = null;
       var active = -1;
 
-      function ensureIndex() {
-        if (items !== null) return Promise.resolve(items);
-        return fetch(root + 'search-index.json')
-          .then(function (res) { return res.ok ? res.json() : []; })
-          .then(function (data) {
-            items = Array.isArray(data) ? data : [];
-            return items;
-          })
-          .catch(function () {
-            items = [];
-            return items;
+      function loadIndex() {
+        if (items) return render();
+        if (pending) return;
+        list.setAttribute('aria-busy', 'true');
+        list.textContent = 'Cargando el catálogo…';
+        pending = fetch(root + 'search-index.json')
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) { items = Array.isArray(data) && data.length ? data : null; })
+          .catch(function () { items = null; })
+          .finally(function () {
+            pending = null;
+            list.removeAttribute('aria-busy');
+            if (dlg.open) render();
           });
       }
 
       function render() {
-        var results = filterItems(items || [], input.value, undefined);
         list.replaceChildren();
         active = -1;
+        if (!items) {
+          var row = document.createElement('li');
+          row.textContent = 'No se pudo cargar el catálogo. ';
+          var retry = document.createElement('button');
+          retry.type = 'button';
+          retry.textContent = 'Reintentar';
+          retry.addEventListener('click', function () { input.focus(); loadIndex(); });
+          row.appendChild(retry);
+          list.appendChild(row);
+          return;
+        }
+        var results = filterItems(items, input.value, undefined);
         results.forEach(function (it, i) {
           var li = document.createElement('li');
           var a = document.createElement('a');
@@ -250,16 +265,11 @@
 
       function openPalette() {
         if (dlg.open) return;
-        ensureIndex().then(function () {
-          render();
-          if (typeof dlg.showModal === 'function') {
-            dlg.showModal();
-          } else {
-            dlg.setAttribute('open', '');
-          }
-          input.focus();
-          input.select();
-        });
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', '');
+        input.focus();
+        input.select();
+        loadIndex();
       }
 
       function closePalette() {
@@ -278,7 +288,7 @@
       });
 
       input.addEventListener('input', function () {
-        ensureIndex().then(render);
+        if (items) render();
       });
 
       input.addEventListener('keydown', function (ev) {

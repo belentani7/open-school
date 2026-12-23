@@ -106,6 +106,8 @@ class TestSearchIndex(unittest.TestCase):
     def test_build_covers_catalog_and_files_exist(self):
         items = gen_search_index.build()
         hrefs = [i['href'] for i in items]
+        self.assertIn('atlas/index.html', hrefs)
+        self.assertIn('instituto/index.html', hrefs)
         self.assertEqual(len(hrefs), len(set(hrefs)), 'hrefs duplicados')
         catalog = json.loads((ROOT / 'catalog.json').read_text(encoding='utf-8'))
         missing = [c['url'] for c in catalog if c['url'] not in set(hrefs)]
