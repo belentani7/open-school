@@ -77,3 +77,25 @@ certificación ni a una cifra de cursos completos.
 - [Instituto Universal](instituto/index.html): edición web-first histórica del campus; tutor de demostración, no un modelo conectado. Se conserva la interfaz original; solo se adapta el enlace relativo a Atlas.
 
 La integración conserva la portada y catálogo de main. Atlas y el Instituto utilizan validadores propios para no imponerles la plantilla del campus principal. La publicación está condicionada a la verificación de las tres experiencias. Las fichas procedentes de ManosAbiertas siguen atribuidas a su fuente; no se suman los catálogos como si fueran materiales únicos. Origen Git de la recuperación: `626d04626beb7828079480b12cadc64fccce0df7`. El material privado queda fuera.
+
+## Backend histórico y cierre canónico
+
+Se recupera el núcleo WSGI opcional desde el commit público
+[cb34839](https://github.com/belentani7/open-school/commit/cb348398eb3d74ac6aee787eb718adda0d67fb1e),
+sin reemplazar la portada actual ni alterar Atlas. El backend se conserva como
+prototipo local: no hay API remota desplegada, ni usuarios, ni persistencia, y
+su catálogo de cursos está vacío. El catálogo estático de materiales continúa
+siendo la fuente de contenido real. La documentación histórica de backend
+menciona React/Vite y Drizzle de otra revisión; no describe el frontend actual.
+GitHub Pages no ejecuta Python.
+
+El harness de reconciliación usa Git y la biblioteca estándar de Python:
+
+- `python tools/canonical_reconcile.py --self-test --backend-check`
+- `python tools/canonical_reconcile.py` (inventario local de refs y comparación)
+- `python tools/canonical_reconcile.py --bank /ruta/externa/canonical-bank.sqlite --source /ruta/drive/open-school`
+
+La última orden registra hashes SHA-256 sin extraer ZIP ni eliminar archivos.
+Mantener la base de evidencias fuera del repositorio. La cobertura de fuentes
+privadas, las pruebas visuales interactivas y la infraestructura de API real
+son tareas separadas; no se consideran completadas por el CI estático.
