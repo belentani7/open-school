@@ -15,6 +15,6 @@
     "verify:editions": "node --check atlas/app.js && node --check atlas/art.js && node --check atlas/curtain.js && node --check atlas/omega.js && node scripts/check-atlas.mjs && node scripts/check-institute.mjs"
   },
   "devDependencies": {
-    "jsdom": "^26.0.0"
+    "jsdom": "^31.0.1"
   }
 }
