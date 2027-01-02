@@ -99,3 +99,9 @@ La última orden registra hashes SHA-256 sin extraer ZIP ni eliminar archivos.
 Mantener la base de evidencias fuera del repositorio. La cobertura de fuentes
 privadas, las pruebas visuales interactivas y la infraestructura de API real
 son tareas separadas; no se consideran completadas por el CI estático.
+
+## Mi ruta
+
+`mi-ruta.html` usa las 428 entradas de `catalog.json` para guardar materiales, marcarlos como terminados y retomar el estudio. El estado permanece en `localStorage` del navegador y se puede exportar o importar en JSON. La importación solo acepta identificadores que existan en el catálogo actual. El enlace se encuentra en la navegación de la portada.
+
+Verificación de esta función en Windows: `python scripts/verify_catalog.py`, `npm test` y `python tests/test_mi_ruta.py` con Chrome headless y el servidor local `python -m http.server 8775`.
