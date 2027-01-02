@@ -37,7 +37,7 @@ jobs:
       - name: Assemble public campus only
         run: |
           mkdir -p _site
-          cp ./*.html catalog.json search-index.json robots.txt belentani-edu-terminal.js _site/
+          cp ./*.html catalog.json search-index.json site.webmanifest robots.txt belentani-edu-terminal.js _site/
           for d in assets lecciones modulos rutas universal-docs universal-lecciones universal-modulos universal-rutas .well-known atlas instituto; do
             if [ -d "$d" ]; then cp -a "$d" _site/; fi
           done
