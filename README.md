@@ -69,7 +69,7 @@ certificación ni a una cifra de cursos completos.
 
 ## Ruta Java 21
 
-[Programa profesional](universal-rutas/java-21-profesional.html): 14 módulos, 42 bloques teóricos, 14 prácticas y 28 preguntas. Ejemplos didácticos, no todos compilados en CI.
+[Programa profesional](universal-rutas/java-21-profesional.html): 14 módulos, 42 bloques teóricos, 28 prácticas (14 laboratorios y 14 retos aplicados) y 28 preguntas. Ejemplos didácticos, no todos compilados en CI.
 
 ## Ediciones recuperadas
 
@@ -99,3 +99,8 @@ La última orden registra hashes SHA-256 sin extraer ZIP ni eliminar archivos.
 Mantener la base de evidencias fuera del repositorio. La cobertura de fuentes
 privadas, las pruebas visuales interactivas y la infraestructura de API real
 son tareas separadas; no se consideran completadas por el CI estático.
+
+
+## Mi ruta
+
+`mi-ruta.html` trabaja con el catálogo real: permite seleccionar materiales, registrar finalización y retomar el estudio sin cuenta. Guarda el progreso en el navegador; permite exportar e importar JSON con identificadores del catálogo. La versión de `main` conserva también el foco de teclado, normaliza duplicados y rechaza enlaces no locales. Prueba portable: `node --test tests/mi-ruta.dom.test.mjs`.
